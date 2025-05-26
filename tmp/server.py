@@ -15,11 +15,12 @@ print(f"Server läuft auf {server_ip}:{server_port} und wartet auf Verbindungen.
 while True:
 	conn, addr = server_socket.accept()
 	print(f"Verbindung von {addr}")
-	data = conn.recv(1024)
-	if data:
-		time_ns = time.time_ns()
-		data = data.decode()
-		print("Empfangen: ", data)
-		time_diff = (time_ns-int(data))/1_000_000
-		conn.sendall(str(time_diff).encode("utf-8"))
+	for _ in range(10):
+		data = conn.recv(1024)
+		if data:
+			time_ns = time.time_ns()
+			data = data.decode()
+			print("Empfangen: ", data)
+			time_diff = (time_ns-int(data))/1_000_000
+			conn.sendall(str(time_diff).encode("utf-8"))
 	conn.close()

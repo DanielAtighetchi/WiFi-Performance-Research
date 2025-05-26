@@ -14,13 +14,13 @@ client_socket.bind((source_ip, 0))
 
 client_socket.connect((target_ip, target_port))
 
-time_ns = time.time_ns()
-
 # Sende die Nachricht
-client_socket.sendall(str(time_ns).encode("utf-8"))
-print(f"Nachricht gesendet an {target_ip}:{target_port}\n\n")
+for _ in range(10):
+	time_ns = time.time_ns()
+	client_socket.sendall(str(time_ns).encode("utf-8"))
+	print(f"Nachricht gesendet an {target_ip}:{target_port}\n\n")
 
-response =  client_socket.recv(1024)
-print("Antwort vom Server: ", response.decode())
+	response =  client_socket.recv(1024)
+	print("Antwort vom Server: ", response.decode())
 # Schließe das Socket
 client_socket.close()
