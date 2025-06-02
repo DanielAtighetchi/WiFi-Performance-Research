@@ -1,0 +1,94 @@
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+#include <time.h>
+#include <unistd.h>
+#include <netinet/in.h>
+#include <linux/net_tstamp.h>
+#include <sys/socket.h>
+
+#define PORT 12345
+
+int main() {
+    int sockfd;
+    struct sockaddr_in addr;
+
+    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (sockfd < 0) {
+        perror("socket");
+        exit(EXIT_FAILURE);
+    }
+
+    // Hardware timestamping für Empfang aktivieren
+    int timestamping_flags = SOF_TIMESTAMPING_RX_HARDWARE | SOF_TIMESTAMPING_SOFTWARE | SOF_TIMESTAMPING_RAW_HARDWARE;
+    if (setsockopt(sockfd, SOL_SOCKET, SO_TIMESTAMPING, &timestamping_flags, sizeof(timestamping_flags)) < 0) {
+        perror("setsockopt SO_TIMESTAMPING");
+        close(sockfd);
+        exit(EXIT_FAILURE);
+    }
+
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(PORT);
+    addr.sin_addr.s_addr = htonl(INADDR_ANY);
+
+    if (bind(sockfd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+        perror("bind");
+        close(sockfd);
+        exit(EXIT_FAILURE);
+    }
+
+    FILE *logfile = fopen("receiver_log.csv", "w");
+    if (!logfile) {
+        perror("fopen logfile");
+        close(sockfd);
+        exit(EXIT_FAILURE);
+    }
+    fprintf(logfile, "ID,Timestamp_s,Timestamp_ns\n");
+
+    while (1) {
+        char buffer[2048];
+        char ctrl_buf[512];
+        struct iovec iov = { buffer, sizeof(buffer) };
+        struct msghdr msg = {
+            .msg_name = NULL,
+            .msg_namelen = 0,
+            .msg_iov = &iov,
+            .msg_iovlen = 1,
+            .msg_control = ctrl_buf,
+            .msg_controllen = sizeof(ctrl_buf),
+            .msg_flags = 0
+        };
+
+        ssize_t len = recvmsg(sockfd, &msg, 0);
+	printf("Len: %zd \n", len);
+        if (len < 0) {
+            perror("recvmsg");
+            continue;
+        }
+
+        buffer[len] = 0;
+        printf("Received: %s\n", buffer);
+
+        struct cmsghdr *cmsg;
+        char *ID;
+        for (cmsg = CMSG_FIRSTHDR(&msg); cmsg != NULL; cmsg = CMSG_NXTHDR(&msg, cmsg)) {
+            if (cmsg->cmsg_level == SOL_SOCKET && cmsg->cmsg_type == SO_TIMESTAMPING) {
+                struct timespec *ts = (struct timespec *)CMSG_DATA(cmsg);
+                // ts[2] = hardware timestamp (wenn verfügbar)
+                ID = strtok(buffer, " ");
+                ID = strtok(NULL, " ");
+                fprintf(logfile, "%s,%ld,%ld\n", ID, ts[2].tv_sec, ts[2].tv_nsec);
+                fflush(logfile);
+                printf("HW Timestamp: %ld.%09ld\n", ts[2].tv_sec, ts[2].tv_nsec);
+            }
+        }
+    }
+
+    fclose(logfile);
+    close(sockfd);
+    return 0;
+}
+

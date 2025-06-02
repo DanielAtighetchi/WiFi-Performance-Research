@@ -17,7 +17,8 @@ def main():
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     
     # TEST 1: Hardware only
-    flags = (SOF_TIMESTAMPING_RX_HARDWARE | SOF_TIMESTAMPING_RAW_HARDWARE)
+    #flags = (SOF_TIMESTAMPING_RX_HARDWARE | SOF_TIMESTAMPING_RAW_HARDWARE)
+    flags = SOF_TIMESTAMPING_RX_HARDWARE
     
     # TEST 2: Software only  
     #flags = (SOF_TIMESTAMPING_RX_SOFTWARE | SOF_TIMESTAMPING_SOFTWARE)
@@ -47,10 +48,10 @@ def main():
                 # Extract the last 16 bytes (where your timestamps are)
                 if len(cmsg_data) >= 48:
                     sw_ts = struct.unpack('q', cmsg_data[32:40])[0]  # Software timestamp
-                    hw_ts = struct.unpack('q', cmsg_data[40:48])[0]  # Hardware timestamp
+                    hw_ts = struct.unpack('q', cmsg_data[40:48])[0]  # Hardware timestamp nanoseconds
                     
-                    print(f"  Software timestamp: {sw_ts} ns {'(zero)' if sw_ts == 0 else '(NON-ZERO)'}")
-                    print(f"  Hardware timestamp: {hw_ts} ns {'(zero)' if hw_ts == 0 else '(NON-ZERO)'}")
+                    print(f" Hardware timestamp seconds: {sw_ts} s {'(zero)' if sw_ts == 0 else '(NON-ZERO)'}")
+                    print(f" Hardware timestamp nanoseconds: {hw_ts} ns {'(zero)' if hw_ts == 0 else '(NON-ZERO)'}")
 
     sock.close()
 
