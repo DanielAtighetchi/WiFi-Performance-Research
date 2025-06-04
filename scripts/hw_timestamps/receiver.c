@@ -9,7 +9,7 @@
 #include <linux/net_tstamp.h>
 #include <sys/socket.h>
 
-#define PORT 12345
+#define PORT 5000
 
 int main() {
     int sockfd;
@@ -21,8 +21,7 @@ int main() {
         exit(EXIT_FAILURE);
     }
 
-    // Hardware timestamping für Empfang aktivieren
-    int timestamping_flags = SOF_TIMESTAMPING_RX_HARDWARE | SOF_TIMESTAMPING_SOFTWARE | SOF_TIMESTAMPING_RAW_HARDWARE;
+    int timestamping_flags = SOF_TIMESTAMPING_RX_HARDWARE | SOF_TIMESTAMPING_RAW_HARDWARE;
     if (setsockopt(sockfd, SOL_SOCKET, SO_TIMESTAMPING, &timestamping_flags, sizeof(timestamping_flags)) < 0) {
         perror("setsockopt SO_TIMESTAMPING");
         close(sockfd);
@@ -63,7 +62,6 @@ int main() {
         };
 
         ssize_t len = recvmsg(sockfd, &msg, 0);
-	printf("Len: %zd \n", len);
         if (len < 0) {
             perror("recvmsg");
             continue;
@@ -77,7 +75,6 @@ int main() {
         for (cmsg = CMSG_FIRSTHDR(&msg); cmsg != NULL; cmsg = CMSG_NXTHDR(&msg, cmsg)) {
             if (cmsg->cmsg_level == SOL_SOCKET && cmsg->cmsg_type == SO_TIMESTAMPING) {
                 struct timespec *ts = (struct timespec *)CMSG_DATA(cmsg);
-                // ts[2] = hardware timestamp (wenn verfügbar)
                 ID = strtok(buffer, " ");
                 ID = strtok(NULL, " ");
                 fprintf(logfile, "%s,%ld,%ld\n", ID, ts[2].tv_sec, ts[2].tv_nsec);
