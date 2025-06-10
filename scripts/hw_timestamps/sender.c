@@ -43,7 +43,7 @@ int main() {
     fprintf(logfile, "ID,Timestamp_s,Timestamp_ns\n");
 
     int seq = 0;
-    while (seq < 100) {
+    while (seq < 100000) {
         char msg[100];
         snprintf(msg, sizeof(msg), "Packet %d", seq);
 
@@ -94,7 +94,7 @@ int main() {
         }
 
         seq++;
-        sleep(1);
+        usleep(1000);
     }
 
     fclose(logfile);
