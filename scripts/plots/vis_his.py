@@ -3,11 +3,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-rx_tstamps = pd.read_csv("../old_logs/02.06_test/lan/receiver_log.csv")
-tx_tstamps = pd.read_csv("../old_logs/02.06_test/lan/sender_log.csv")
+#rx_tstamps = pd.read_csv("../old_logs/02.06_test/lan/receiver_log.csv")
+#tx_tstamps = pd.read_csv("../old_logs/02.06_test/lan/sender_log.csv")
 
-#rx_tstamps = pd.read_csv("../hw_timestamps/receiver_log.csv")
-#tx_tstamps = pd.read_csv("../hw_timestamps/sender_log.csv")
+rx_tstamps = pd.read_csv("../hw_timestamps/receiver_log.csv")
+tx_tstamps = pd.read_csv("../hw_timestamps/sender_log.csv")
 
 merged = pd.merge(rx_tstamps, tx_tstamps, on="ID", suffixes=('_rx', '_tx'), how='inner')
 #print(merged)
@@ -42,34 +42,34 @@ unit, factor = choose_time_unit(delays)
 delays_scaled = [v * factor for v in delays]
 
 #Histogramm
-plt.figure(figsize=(10, 6))
-plt.hist(delays_scaled, bins=20, color='blue')
+plt.figure(figsize=(20, 12))
+plt.hist(delays_scaled, bins=100, color='blue')
 plt.title('Histogramm RX-TX Delays')
 plt.xlabel(f'Delay in {unit}')
 plt.ylabel('Häufigkeit')
 plt.tight_layout()
-plt.savefig("rx_tx_delay_histogram_new.png")
-
+plt.savefig("rx_tx_delay_histogram_new.svg")
+print('Histrogramm fertig')
 #Lineplot
-plt.figure(figsize=(10, 6))
-plt.plot(merged['ID'], delays_scaled)
+plt.figure(figsize=(20, 12))
+plt.plot(merged['ID'], delays_scaled, linewidth=0.1)
 plt.title('Plot RX-TX Delays')
 plt.xlabel('Packet ID')
 plt.ylabel(f'Delay in {unit}')
 plt.tight_layout()
-plt.savefig("rx_tx_delay_plot_new.png")
-
+plt.savefig("rx_tx_delay_plot_new.svg")
+print('Lineplot fertig')
 
 #Barplot with missing packets highlighted
 min_delay = min(delays_scaled)
 max_delay = max(delays_scaled)
 margin = (max_delay - min_delay) * 0.05  # 5% margin
 
-all_ids = np.arange(0, 99 + 1)
+all_ids = np.arange(0, 100000)
 id_to_delay = dict(zip(merged['ID'], delays_scaled))
 bar_colors = []
 bar_heights = []
-missing_height = min_delay * 2
+missing_height = min_delay * -2
 missing_count = 0
 
 for pid in all_ids:
@@ -81,7 +81,7 @@ for pid in all_ids:
         bar_colors.append('red')
         missing_count += 1
 
-plt.figure(figsize=(10, 6))
+plt.figure(figsize=(20, 12))
 plt.bar(all_ids, bar_heights, color=bar_colors, width=0.8)
 plt.title('Bar Chart RX-TX Delays')
 plt.xlabel('Packet ID')
@@ -90,6 +90,14 @@ plt.ylim(min_delay - margin, max_delay + margin)
 if missing_count > 0:
     blue_patch = mpatches.Patch(color='blue', label='Received Packet')
     red_patch = mpatches.Patch(color='red', label='Missing Packet')
-    plt.legend(handles=[blue_patch, red_patch])
+    plt.legend(handles=[blue_patch, red_patch], loc="upper right")
 plt.tight_layout()
-plt.savefig("rx_tx_delay_bar.png")
+plt.savefig("rx_tx_delay_bar.svg")
+print('Barplot fertig')
+
+# Boxplot
+plt.figure(figsize=(20,12))
+plt.boxplot(delays_scaled, showfliers=False)
+plt.ylabel(f'Delay in {unit}')
+plt.savefig("rx_tx_delay_boxplot.svg")
+print('Boxplot fertig')

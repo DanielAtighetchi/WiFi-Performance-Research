@@ -32,7 +32,7 @@ int main() {
     memset(&servaddr, 0, sizeof(servaddr));
     servaddr.sin_family = AF_INET;
     servaddr.sin_port = htons(PORT);
-    servaddr.sin_addr.s_addr = inet_addr("10.0.0.11");
+    servaddr.sin_addr.s_addr = inet_addr("10.0.0.12");
 
     FILE *logfile = fopen("sender_log.csv", "w");
     if (!logfile) {
