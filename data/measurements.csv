@@ -1,0 +1,11 @@
+Messung,Wifi,Distanz,Version,Paketgröße,Paketanzahl,Beacon,Verschlüsselung,Datum
+Delay,Ja,nah,b,140 Byte,100000,100ms,keine,23.06.25
+Delay,Ja,nah,g,140 Byte,100000,100ms,keine,23.06.25
+Delay,Nein,-,-,140 Byte,100000,100ms,keine,25.06.25
+Delay,Ja,weit,b,140 Byte,100000,100ms,keine,25.06.25
+Delay,Ja,weit,g,140 Byte,100000,100ms,keine,25.06.25
+Throughput,Ja,weit,g,,,,keine,25.06.25
+Delay,Ja,weit,g,140 Byte,100000,10ms,keine,25.06.25
+Delay,Ja,weit,g,140 Byte,100000,65535ms,keine,25.06.25
+Delay,Ja,weit,b,140 Byte,100000,10ms,keine,25.06.25
+Delay,Ja,weit,b,140 Byte,100000,65535ms,keine,25.06.25
