@@ -11,6 +11,7 @@
 #include <arpa/inet.h>
 
 #define PORT 5000
+#define BROADCAST_IP "10.0.0.255"  // passe das an dein Netzwerk an
 
 int main() {
     int sockfd;
@@ -22,6 +23,15 @@ int main() {
         exit(EXIT_FAILURE);
     }
 
+    // Broadcast aktivieren
+    int enable_broadcast = 1;
+    if (setsockopt(sockfd, SOL_SOCKET, SO_BROADCAST, &enable_broadcast, sizeof(enable_broadcast)) < 0) {
+        perror("setsockopt SO_BROADCAST");
+        close(sockfd);
+        exit(EXIT_FAILURE);
+    }
+
+    // Timestamping aktivieren
     int timestamping_flags = SOF_TIMESTAMPING_TX_HARDWARE | SOF_TIMESTAMPING_RAW_HARDWARE;
     if (setsockopt(sockfd, SOL_SOCKET, SO_TIMESTAMPING, &timestamping_flags, sizeof(timestamping_flags)) < 0) {
         perror("setsockopt SO_TIMESTAMPING");
@@ -29,10 +39,11 @@ int main() {
         exit(EXIT_FAILURE);
     }
 
+    // Zieladresse setzen (Broadcast)
     memset(&servaddr, 0, sizeof(servaddr));
     servaddr.sin_family = AF_INET;
     servaddr.sin_port = htons(PORT);
-    servaddr.sin_addr.s_addr = inet_addr("10.0.0.12");
+    servaddr.sin_addr.s_addr = inet_addr(BROADCAST_IP);
 
     FILE *logfile = fopen("sender_log.csv", "w");
     if (!logfile) {
