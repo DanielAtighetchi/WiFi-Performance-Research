@@ -1,17 +1,18 @@
-Messung,Wifi,Distanz,Version,Gesamtgröße,Paketanzahl,Beacon,Verschlüsselung,Intervall,UC/MC/BC,Zusätzliche Geräte,Datum
-Delay,Ja,nah,g,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,23.06.25
-Delay,Ja,nah,b,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,23.06.25
-Delay,Nein,-,-,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,weit,b,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,weit,g,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,25.06.25
-Throughput,Ja,weit,g,,,,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,weit,g,1.188.890 Byte,100000,10ms,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,weit,g,1.188.890 Byte,100000,65535ms,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,weit,b,1.188.890 Byte,100000,10ms,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,weit,b,1.188.890 Byte,100000,65535ms,keine,1ms,Unicast,0,25.06.25
-Delay,Ja,nah,g,1.188.890 Byte,100000,100ms,keine,1ms,Multicast,0,01.07.25
-Delay,Ja,weit,g,1.188.890 Byte,100000,100ms,keine,1ms,Multicast,0,01.07.25
-Delay,Ja,mittel,g,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,01.07.25
-Delay,Ja,mittel,g,1.188.890 Byte,100000,100ms,keine,1ms,Multicast,0,01.07.25
-Delay,Ja,mittel,b,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,01.07.25
-Delay,Ja,mittel,g,141.388.890 Byte,100000,100ms,keine,1ms,Unicast,0,01.07.25
+Messung,Wifi,Distanz,Version,Gesamtgröße,Paketanzahl,Beacon,Verschlüsselung,Intervall,UC/MC/BC,Zusätzliche Geräte,Datum,
+Delay,Ja,nah,g,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,23.06.25,
+Delay,Ja,nah,b,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,23.06.25,
+Delay,Nein,-,-,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,weit,b,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,weit,g,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,25.06.25,
+Throughput,Ja,weit,g,,,,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,weit,g,1.188.890 Byte,100000,10ms,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,weit,g,1.188.890 Byte,100000,65535ms,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,weit,b,1.188.890 Byte,100000,10ms,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,weit,b,1.188.890 Byte,100000,65535ms,keine,1ms,Unicast,0,25.06.25,
+Delay,Ja,nah,g,1.188.890 Byte,100000,100ms,keine,1ms,Multicast,0,01.07.25,
+Delay,Ja,weit,g,1.188.890 Byte,100000,100ms,keine,1ms,Multicast,0,01.07.25,
+Delay,Ja,mittel,g,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,01.07.25,
+Delay,Ja,mittel,g,1.188.890 Byte,100000,100ms,keine,1ms,Multicast,0,01.07.25,
+Delay,Ja,mittel,b,1.188.890 Byte,100000,100ms,keine,1ms,Unicast,0,01.07.25,
+Delay,Ja,mittel,g,141.388.890 Byte,100000,100ms,keine,1ms,Unicast,0,01.07.25,
+Delay,Ja,mittel,g,1.188.890 Byte,100000,100ms,keine,0.5ms,Unicast,0,01.07.25,todo

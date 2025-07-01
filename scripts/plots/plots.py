@@ -5,13 +5,13 @@ import matplotlib.patches as mpatches
 from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 
 #Load data wifi
-rx_tstamps_wifi = pd.read_csv("receiver_log_far_g_beacon10.csv")
-tx_tstamps_wifi = pd.read_csv("sender_log_far_g_beacon10.csv")
+rx_tstamps_wifi = pd.read_csv("../../data/results/01.07/wifi_mid_g/delay_uc/big_data/receiver_log.csv")
+tx_tstamps_wifi = pd.read_csv("../../data/results/01.07/wifi_mid_g/delay_uc/big_data/sender_log.csv")
 #trans_count = pd.read_csv("packet_counts_25.06_wifi_far_g_beacon10.csv")
 
 #Load data wifi default
-rx_tstamps_wifi_default = pd.read_csv("receiver_log_far_g_beacon65535.csv")
-tx_tstamps_wifi_default = pd.read_csv("sender_log_far_g_beacon65535.csv")
+rx_tstamps_wifi_default = pd.read_csv("../../data/results/01.07/wifi_mid_g/delay_uc/receiver_log.csv")
+tx_tstamps_wifi_default = pd.read_csv("../../data/results/01.07/wifi_mid_g/delay_uc/sender_log.csv")
 #trans_count_default = pd.read_csv("packet_counts_25.06_wifi_far_g_beacon65535.csv")
 
 #Load data cable

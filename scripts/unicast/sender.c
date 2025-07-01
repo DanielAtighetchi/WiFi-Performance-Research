@@ -55,7 +55,7 @@ int main() {
         char msg[100];
         snprintf(msg, sizeof(msg), "Packet %d", seq);
         /*char msg[1500];
-        snprintf(msg, sizeof(msg), "Packet %d, %s", seq, text);*/
+        snprintf(msg, sizeof(msg), "Packet %d , %s", seq, text);*/
 
         ssize_t sent = sendto(sockfd, msg, strlen(msg), 0, (struct sockaddr *)&servaddr, sizeof(servaddr));
         if (sent < 0) {
@@ -104,7 +104,7 @@ int main() {
         }
 
         seq++;
-        usleep(1000);
+        usleep(500);
     }
 
     fclose(logfile);
