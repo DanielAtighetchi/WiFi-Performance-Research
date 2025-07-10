@@ -84,7 +84,7 @@ int main() {
             len = recvmsg(sockfd, &msg_hdr, MSG_ERRQUEUE);
             if (len < 0) {
                 if (errno == EAGAIN || errno == EWOULDBLOCK) {
-                    usleep(1000);
+                    usleep(500);
                     continue;
                 }
                 perror("recvmsg MSG_ERRQUEUE");
@@ -104,7 +104,7 @@ int main() {
         }
 
         seq++;
-        usleep(500);
+        usleep(100);
     }
 
     fclose(logfile);
