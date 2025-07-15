@@ -11,18 +11,21 @@
 #include <arpa/inet.h>
 
 #define PORT 5000
+#define SIZE 500
+#define NUM 100000
+#define SLEEP 500
 
 int main() {
     int sockfd;
     struct sockaddr_in servaddr;
     
-    /*char text[1401];
+    char text[SIZE + 1];
 
-    for (int i = 0; i < 1400; i++) {
+    for (int i = 0; i < SIZE; i++) {
     	text[i] = 'A';
     }
     
-    text[1400] = '\0';*/
+    text[SIZE] = '\0';
 
     sockfd = socket(AF_INET, SOCK_DGRAM, 0);
     if (sockfd < 0) {
@@ -51,11 +54,12 @@ int main() {
     fprintf(logfile, "ID,Timestamp_s,Timestamp_ns\n");
 
     int seq = 0;
-    while (seq < 100000) {
-        char msg[100];
-        snprintf(msg, sizeof(msg), "Packet %d", seq);
-        /*char msg[1500];
-        snprintf(msg, sizeof(msg), "Packet %d , %s", seq, text);*/
+    while (seq < NUM) {
+        //char msg[100];
+        //snprintf(msg, sizeof(msg), "Packet %d", seq);
+        char msg[SIZE + 20];
+        snprintf(msg, sizeof(msg), "Packet %d , %s", seq, text);
+        msg[SIZE] = '\0';
 
         ssize_t sent = sendto(sockfd, msg, strlen(msg), 0, (struct sockaddr *)&servaddr, sizeof(servaddr));
         if (sent < 0) {
@@ -84,7 +88,7 @@ int main() {
             len = recvmsg(sockfd, &msg_hdr, MSG_ERRQUEUE);
             if (len < 0) {
                 if (errno == EAGAIN || errno == EWOULDBLOCK) {
-                    usleep(500);
+                    //usleep(1000);
                     continue;
                 }
                 perror("recvmsg MSG_ERRQUEUE");
@@ -104,7 +108,7 @@ int main() {
         }
 
         seq++;
-        usleep(100);
+        usleep(SLEEP);
     }
 
     fclose(logfile);
