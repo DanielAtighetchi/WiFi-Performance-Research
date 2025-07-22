@@ -11,9 +11,9 @@
 #include <arpa/inet.h>
 
 #define PORT 5000
-#define SIZE 500
-#define NUM 100000
-#define SLEEP 500
+#define SIZE 100
+#define NUM 10000
+#define SLEEP 10000
 
 int main() {
     int sockfd;
@@ -109,6 +109,7 @@ int main() {
 
         seq++;
         usleep(SLEEP);
+        //sleep(5);
     }
 
     fclose(logfile);
