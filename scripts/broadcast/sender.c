@@ -11,27 +11,36 @@
 #include <arpa/inet.h>
 
 #define PORT 5000
-#define BROADCAST_IP "10.0.0.255"  // passe das an dein Netzwerk an
+#define SIZE 100
+#define NUM 10000 
+#define SLEEP 10000
 
 int main() {
     int sockfd;
     struct sockaddr_in servaddr;
+    
+    char text[SIZE + 1];
+
+    for (int i = 0; i < SIZE; i++) {
+    	text[i] = 'A';
+    }
+    
+    text[SIZE] = '\0';
 
     sockfd = socket(AF_INET, SOCK_DGRAM, 0);
     if (sockfd < 0) {
         perror("socket");
         exit(EXIT_FAILURE);
     }
+	
+    int broadcastEnable = 1;
+if (setsockopt(sockfd, SOL_SOCKET, SO_BROADCAST, &broadcastEnable, sizeof(broadcastEnable)) < 0) {
+    perror("setsockopt SO_BROADCAST");
+    close(sockfd);
+    exit(EXIT_FAILURE);
+}
 
-    // Broadcast aktivieren
-    int enable_broadcast = 1;
-    if (setsockopt(sockfd, SOL_SOCKET, SO_BROADCAST, &enable_broadcast, sizeof(enable_broadcast)) < 0) {
-        perror("setsockopt SO_BROADCAST");
-        close(sockfd);
-        exit(EXIT_FAILURE);
-    }
 
-    // Timestamping aktivieren
     int timestamping_flags = SOF_TIMESTAMPING_TX_HARDWARE | SOF_TIMESTAMPING_RAW_HARDWARE;
     if (setsockopt(sockfd, SOL_SOCKET, SO_TIMESTAMPING, &timestamping_flags, sizeof(timestamping_flags)) < 0) {
         perror("setsockopt SO_TIMESTAMPING");
@@ -39,11 +48,10 @@ int main() {
         exit(EXIT_FAILURE);
     }
 
-    // Zieladresse setzen (Broadcast)
     memset(&servaddr, 0, sizeof(servaddr));
     servaddr.sin_family = AF_INET;
     servaddr.sin_port = htons(PORT);
-    servaddr.sin_addr.s_addr = inet_addr(BROADCAST_IP);
+    servaddr.sin_addr.s_addr = inet_addr("10.0.0.255");
 
     FILE *logfile = fopen("sender_log.csv", "w");
     if (!logfile) {
@@ -54,9 +62,12 @@ int main() {
     fprintf(logfile, "ID,Timestamp_s,Timestamp_ns\n");
 
     int seq = 0;
-    while (seq < 100000) {
-        char msg[100];
-        snprintf(msg, sizeof(msg), "Packet %d", seq);
+    while (seq < NUM) {
+        //char msg[100];
+        //snprintf(msg, sizeof(msg), "Packet %d", seq);
+        char msg[SIZE + 20];
+        snprintf(msg, sizeof(msg), "Packet %d , %s", seq, text);
+        msg[SIZE] = '\0';
 
         ssize_t sent = sendto(sockfd, msg, strlen(msg), 0, (struct sockaddr *)&servaddr, sizeof(servaddr));
         if (sent < 0) {
@@ -85,7 +96,7 @@ int main() {
             len = recvmsg(sockfd, &msg_hdr, MSG_ERRQUEUE);
             if (len < 0) {
                 if (errno == EAGAIN || errno == EWOULDBLOCK) {
-                    usleep(1000);
+                    //usleep(1000);
                     continue;
                 }
                 perror("recvmsg MSG_ERRQUEUE");
@@ -105,7 +116,8 @@ int main() {
         }
 
         seq++;
-        usleep(1000);
+        usleep(SLEEP);
+        //sleep(5);
     }
 
     fclose(logfile);

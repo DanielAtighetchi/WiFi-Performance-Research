@@ -1,0 +1,13 @@
+Default
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-180.00 sec  1.92 GBytes  91.6 Mbits/sec  0.000 ms  0/1423470 (0%)  sender
+[  5]   0.00-180.42 sec   402 MBytes  18.7 Mbits/sec  0.562 ms  1132153/1423467 (80%)  receiver
+
+
+WPA2-PSK
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-180.00 sec  1.95 GBytes  93.0 Mbits/sec  0.000 ms  0/1445780 (0%)  sender
+[  5]   0.00-180.39 sec   326 MBytes  15.2 Mbits/sec  0.983 ms  1209486/1445757 (84%)  receiver
+
