@@ -12,12 +12,22 @@
 #include <net/if.h>
 
 #define PORT 5000
+#define SIZE 100
+#define NUM 100000
 #define MULTICAST_IP "239.0.0.1"
 #define MULTICAST_IF "enp6s0"  // deine Netzwerkschnittstelle anpassen
 
 int main() {
     int sockfd;
     struct sockaddr_in servaddr;
+    
+    char text[SIZE + 1];
+
+    for (int i = 0; i < SIZE; i++) {
+    	text[i] = 'A';
+    }
+    
+    text[SIZE] = '\0';
 
     sockfd = socket(AF_INET, SOCK_DGRAM, 0);
     if (sockfd < 0) {
@@ -66,9 +76,11 @@ int main() {
     fprintf(logfile, "ID,Timestamp_s,Timestamp_ns\n");
 
     int seq = 0;
-    while (seq < 100000) {
-        char msg[100];
-        snprintf(msg, sizeof(msg), "Packet %d", seq);
+    while (seq < NUM) {
+        //char msg[100];
+        char msg[SIZE + 20];
+        snprintf(msg, sizeof(msg), "Packet %d , %s", seq, text);
+        msg[SIZE] = '\0';
 
         ssize_t sent = sendto(sockfd, msg, strlen(msg), 0, (struct sockaddr *)&servaddr, sizeof(servaddr));
         if (sent < 0) {
@@ -97,7 +109,7 @@ int main() {
             len = recvmsg(sockfd, &msg_hdr, MSG_ERRQUEUE);
             if (len < 0) {
                 if (errno == EAGAIN || errno == EWOULDBLOCK) {
-                    usleep(1000);
+                //    usleep(1000);
                     continue;
                 }
                 perror("recvmsg MSG_ERRQUEUE");
