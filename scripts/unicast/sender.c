@@ -11,7 +11,7 @@
 #include <arpa/inet.h>
 
 #define PORT 5000
-#define SIZE 100
+#define SIZE 1472
 #define NUM 100000
 #define SLEEP 1000
 
@@ -57,6 +57,8 @@ int main() {
     while (seq < NUM) {
         //char msg[100];
         //snprintf(msg, sizeof(msg), "Packet %d", seq);
+        //char msg[20];
+        //snprintf(msg, sizeof(msg), "Packet %05d", seq);
         char msg[SIZE + 20];
         snprintf(msg, sizeof(msg), "Packet %d , %s", seq, text);
         msg[SIZE] = '\0';
