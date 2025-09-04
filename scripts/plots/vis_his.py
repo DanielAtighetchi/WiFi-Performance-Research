@@ -9,8 +9,11 @@ import matplotlib.patches as mpatches
 #rx_tstamps = pd.read_csv("../hw_timestamps/receiver_log.csv")
 #tx_tstamps = pd.read_csv("../hw_timestamps/sender_log.csv")
 
-rx_tstamps = pd.read_csv("../unicast/receiver_log.csv")
-tx_tstamps = pd.read_csv("../unicast/sender_log.csv")
+#rx_tstamps = pd.read_csv("../unicast/receiver_log.csv")
+#tx_tstamps = pd.read_csv("../unicast/sender_log.csv")
+
+rx_tstamps = pd.read_csv("./receiver_log.csv")
+tx_tstamps = pd.read_csv("./sender_log.csv")
 
 
 merged = pd.merge(rx_tstamps, tx_tstamps, on="ID", suffixes=('_rx', '_tx'), how='inner')
