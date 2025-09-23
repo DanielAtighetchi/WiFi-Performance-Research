@@ -1,0 +1,13 @@
+Receiver
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-60.14  sec  3.32 GBytes   474 Mbits/sec  0.017 ms  2482621/4943450 (50%)  receiver
+-----------------------------------------------------------
+
+Sender
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-60.00  sec  6.67 GBytes   955 Mbits/sec  0.000 ms  0/4948150 (0%)  sender
+[  5]   0.00-60.14  sec  3.32 GBytes   474 Mbits/sec  0.017 ms  2482621/4943450 (50%)  receiver
+
+iperf Done.
