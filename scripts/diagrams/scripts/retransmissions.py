@@ -1,0 +1,51 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+from scripts.utils.colors import *
+
+
+
+def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size):
+
+    for path in paths:
+        plt.figure(figsize=(15, 9))
+        df_path = dfs[path]
+
+        df = [0] * size
+        length = 0
+
+        for i in range(1,size + 1):
+            df_pc = df_path[df_path['packet_count'] == i]['delay'] * factor
+
+            min = df_pc.min()
+            max = df_pc.max()
+
+            df[i - 1] = {'min' : min, 'max' : max}
+
+            length += len(df_pc)
+
+        if (length != len(df_path)):
+            print(f'len: {length}, len_sorted: {len(df_path)}')
+            print('\n\nERROR: LENGHT DOES NOT MATCH!!!\n\n')
+            break
+        
+        xticks = []
+        xlabels = []
+
+        for i in range(0, size):
+            if (df[i]['min'] == df[i]['max']):
+                plt.bar(x=i, height=0.01, bottom=df[i]['min'])
+                xticks.append(i)
+                xlabels.append(i+1)
+            else:
+                plt.bar(x=i, height=df[i]['max'] - df[i]['min'], bottom=df[i]['min'])
+                xticks.append(i)
+                xlabels.append(i+1)                
+
+        plt.xticks(xticks, xlabels)
+        plt.title(f'{title} [Transmission count for {path}]')
+        plt.xlabel('Number of Transmissions')
+        plt.ylabel(f'Delay in {unit}')
+        plt.savefig(f'./plots/{type}/retransmissions_{frequency}_{path}.pdf')
+        print(f'Saved ./plots/{type}/retransmissions_{frequency}_{path}.pdf')
+
