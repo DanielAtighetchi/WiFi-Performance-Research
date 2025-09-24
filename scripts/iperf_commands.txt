@@ -1,0 +1,22 @@
+# unicast
+# server
+sudo ip netns exec client iperf3 -s -i 1
+
+# client
+sudo ip netns exec server iperf3 -c 10.0.0.12 -u -b 0 -t 60
+
+
+# multicast
+multicast route needs to be added to client
+
+# server
+sudo ip netns exec client iperf -s -u -B 239.0.0.1%enp8s0 -i 1
+
+# client
+sudo ip netns exec server iperf -c 239.0.0.1 -u -t 60 -b 10M -i 1
+
+
+# broadcast
+# server
+
+# client
