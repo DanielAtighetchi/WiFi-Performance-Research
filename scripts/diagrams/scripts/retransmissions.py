@@ -12,6 +12,7 @@ def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size)
         df_path = dfs[path]
 
         df = [0] * size
+        df_length = [0] * size
         length = 0
 
         for i in range(1,size + 1):
@@ -23,6 +24,7 @@ def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size)
             df[i - 1] = {'min' : min, 'max' : max}
 
             length += len(df_pc)
+            df_length[i-1] = len(df_pc)
 
         if (length != len(df_path)):
             print(f'len: {length}, len_sorted: {len(df_path)}')
@@ -33,12 +35,16 @@ def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size)
         xlabels = []
 
         for i in range(0, size):
+            if length == 0:
+                break
             if (df[i]['min'] == df[i]['max']):
                 plt.bar(x=i, height=0.01, bottom=df[i]['min'])
+                plt.text(x=i, y=(df[i]['min'] + 0.005), s=f"{(df_length[i]/length):.3%}", ha='center', va='center', color='black', size=8)
                 xticks.append(i)
                 xlabels.append(i+1)
             else:
                 plt.bar(x=i, height=df[i]['max'] - df[i]['min'], bottom=df[i]['min'])
+                plt.text(x=i, y=(df[i]['min'] + ((df[i]['max'] - df[i]['min']) / 2)), s=f"{(df_length[i]/length):.3%}", ha='center', va='center', color='black', size=8)
                 xticks.append(i)
                 xlabels.append(i+1)                
 
