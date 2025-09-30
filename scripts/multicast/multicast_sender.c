@@ -27,6 +27,15 @@ int main() {
     // Set TTL (important for multicast scope)
     int ttl = 1;
     setsockopt(sock, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));
+    
+    // Multicast Interface setzen (optional, z. B. eth0)
+    struct in_addr localInterface;
+    localInterface.s_addr = inet_addr("10.0.0.11");  // lokale IP der Schnittstelle
+    if (setsockopt(sock, IPPROTO_IP, IP_MULTICAST_IF, &localInterface, sizeof(localInterface)) < 0) {
+        perror("setsockopt IP_MULTICAST_IF");
+        close(sock);
+        exit(EXIT_FAILURE);
+    }
 
     // Set destination
     memset(&addr, 0, sizeof(addr));

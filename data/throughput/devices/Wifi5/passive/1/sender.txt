@@ -1,0 +1,70 @@
+Connecting to host 10.0.0.12, port 5201
+[  5] local 10.0.0.11 port 40468 connected to 10.0.0.12 port 5201
+[ ID] Interval           Transfer     Bitrate         Total Datagrams
+[  5]   0.00-1.00   sec   114 MBytes   956 Mbits/sec  82550  
+[  5]   1.00-2.00   sec   114 MBytes   956 Mbits/sec  82490  
+[  5]   2.00-3.00   sec   114 MBytes   956 Mbits/sec  82560  
+[  5]   3.00-4.00   sec   114 MBytes   956 Mbits/sec  82560  
+[  5]   4.00-5.00   sec   114 MBytes   956 Mbits/sec  82560  
+[  5]   5.00-6.00   sec   114 MBytes   954 Mbits/sec  82320  
+[  5]   6.00-7.00   sec   114 MBytes   956 Mbits/sec  82560  
+[  5]   7.00-8.00   sec   114 MBytes   956 Mbits/sec  82510  
+[  5]   8.00-9.00   sec   114 MBytes   956 Mbits/sec  82560  
+[  5]   9.00-10.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  10.00-11.00  sec   113 MBytes   952 Mbits/sec  82190  
+[  5]  11.00-12.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  12.00-13.00  sec   114 MBytes   954 Mbits/sec  82360  
+[  5]  13.00-14.00  sec   114 MBytes   956 Mbits/sec  82570  
+[  5]  14.00-15.00  sec   114 MBytes   956 Mbits/sec  82530  
+[  5]  15.00-16.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  16.00-17.00  sec   114 MBytes   956 Mbits/sec  82570  
+[  5]  17.00-18.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  18.00-19.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  19.00-20.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  20.00-21.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  21.00-22.00  sec   114 MBytes   956 Mbits/sec  82550  
+[  5]  22.00-23.00  sec   113 MBytes   950 Mbits/sec  82030  
+[  5]  23.00-24.00  sec   114 MBytes   955 Mbits/sec  82460  
+[  5]  24.00-25.00  sec   114 MBytes   956 Mbits/sec  82570  
+[  5]  25.00-26.00  sec   114 MBytes   956 Mbits/sec  82550  
+[  5]  26.00-27.00  sec   114 MBytes   956 Mbits/sec  82520  
+[  5]  27.00-28.00  sec   114 MBytes   954 Mbits/sec  82330  
+[  5]  28.00-29.00  sec   114 MBytes   956 Mbits/sec  82550  
+[  5]  29.00-30.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  30.00-31.00  sec   114 MBytes   956 Mbits/sec  82540  
+[  5]  31.00-32.00  sec   114 MBytes   956 Mbits/sec  82520  
+[  5]  32.00-33.00  sec   114 MBytes   955 Mbits/sec  82450  
+[  5]  33.00-34.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  34.00-35.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  35.00-36.00  sec   114 MBytes   956 Mbits/sec  82540  
+[  5]  36.00-37.00  sec   114 MBytes   956 Mbits/sec  82530  
+[  5]  37.00-38.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  38.00-39.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  39.00-40.00  sec   114 MBytes   956 Mbits/sec  82570  
+[  5]  40.00-41.00  sec   114 MBytes   955 Mbits/sec  82410  
+[  5]  41.00-42.00  sec   114 MBytes   955 Mbits/sec  82450  
+[  5]  42.00-43.00  sec   114 MBytes   956 Mbits/sec  82570  
+[  5]  43.00-44.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  44.00-45.00  sec   114 MBytes   956 Mbits/sec  82530  
+[  5]  45.00-46.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  46.00-47.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  47.00-48.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  48.00-49.00  sec   114 MBytes   956 Mbits/sec  82550  
+[  5]  49.00-50.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  50.00-51.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  51.00-52.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  52.00-53.00  sec   114 MBytes   956 Mbits/sec  82560  
+[  5]  53.00-54.00  sec   114 MBytes   955 Mbits/sec  82480  
+[  5]  54.00-55.00  sec   114 MBytes   956 Mbits/sec  82570  
+[  5]  55.00-56.00  sec   114 MBytes   956 Mbits/sec  82540  
+[  5]  56.00-57.00  sec   114 MBytes   956 Mbits/sec  82510  
+[  5]  57.00-58.00  sec   114 MBytes   956 Mbits/sec  82540  
+[  5]  58.00-59.00  sec   114 MBytes   956 Mbits/sec  82500  
+[  5]  59.00-60.00  sec   114 MBytes   956 Mbits/sec  82560  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-60.00  sec  6.68 GBytes   956 Mbits/sec  0.000 ms  0/4951010 (0%)  sender
+[  5]   0.00-60.04  sec  3.54 GBytes   506 Mbits/sec  0.024 ms  2324696/4948924 (47%)  receiver
+
+iperf Done.
+
