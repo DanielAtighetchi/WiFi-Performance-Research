@@ -48,6 +48,7 @@ def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size)
                 xticks.append(i)
                 xlabels.append(i+1)                
 
+        plt.ylim(bottom=0)
         plt.xticks(xticks, xlabels)
         plt.title(f'{title} [Transmission count for {path}]')
         plt.xlabel('Number of Transmissions')
