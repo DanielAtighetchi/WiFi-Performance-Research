@@ -1,5 +1,6 @@
 from scripts.utils.data import *
 from scripts.stacked_bar import calculate_barchart_from_dfs
+from scripts.retransmissions import plot_retransmissions_from_dfs
 
 import matplotlib.pyplot as plt
 
@@ -68,6 +69,9 @@ unit, factor, max = choose_time_unit_and_max(dfs)
 title = f'Latency of {type} Network for different passive devices'
 calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_5")
 
+title =f'Retransmissions of WiFi 5 Network for different passive devices'
+plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_5")
+
 paths = [
     f"/package/WiFi6/100B",
     f"/{type}/WiFi6/passive/1",
@@ -117,3 +121,6 @@ unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Latency of {type} Network for different passive devices'
 calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_6")
+
+title =f'Retransmissions of WiFi 6 Network for different passive devices'
+plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_6")
