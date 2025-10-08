@@ -1,6 +1,8 @@
 from scripts.utils.data import *
 from scripts.stacked_bar import calculate_barchart
 
+import matplotlib.pyplot as plt
+
 path_prefix = '../../data'
 pcap_path_prefix = '../../data_wireshark'
 paths = ['0m', '2m', '5m', '10m']
@@ -36,3 +38,16 @@ for frequency in frequencies:
 
     title = f'Effect of Distance on Latency in {frequency} Wi-Fi 6 Networks'
     calculate_barchart(frequency=frequency, paths=paths, dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type)
+
+    # Boxplot
+    plt.figure(figsize=(15, 9))
+    for i, path in enumerate(paths, 1):
+        plt.boxplot(dfs[path]['delay'] * factor, showcaps=True, showfliers=False, positions=[i])
+    
+        plt.xticks([i + 1 for i in range(len(paths))], paths)
+
+        plt.title(f'Effect of Distance on Latency in {frequency} WiFi 6 Networks [Boxplot]')
+        plt.ylabel(f'Delay [{unit}]')
+        plt.xlabel("Distance")
+        plt.savefig(f'./plots/{type}/boxplot_{frequency}.pdf')
+        print(f'Saved ./plots/{type}/boxplot_{frequency}.pdf')

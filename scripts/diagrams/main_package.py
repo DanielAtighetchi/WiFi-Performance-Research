@@ -47,10 +47,11 @@ for frequency in frequencies:
     plt.figure(figsize=(15, 9))
     for i, path in enumerate(paths, 1):
         plt.boxplot(dfs[path]['delay'] * factor, showcaps=True, showfliers=False, positions=[i])
+    
+    plt.xticks([i + 1 for i in range(len(paths))], paths)
 
-
-    plt.xlabel(f'Distance')
-    plt.ylabel(f'Delay {unit}')
-    plt.title("0-90% Quantile")
+    plt.title(f'Effect of {type.capitalize()} Size on Latency in 5GHz {frequency} Networks [Boxplot]')
+    plt.ylabel(f'Delay [{unit}]')
+    plt.xlabel("Payload Size")
     plt.savefig(f'./plots/{type}/boxplot_{frequency}.pdf')
     print(f'Saved ./plots/{type}/boxplot_{frequency}.pdf')
