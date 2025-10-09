@@ -29,6 +29,9 @@ df_filtered["packet_count"] = df_filtered["ID"].map(packet_counts)
 
 print(df_filtered["packet_count"].value_counts())
 
+print(df_filtered[df_filtered['delay'] == df_filtered['delay'].max()]['ID'])
+
+
 dfs['test'] = df_filtered
 #dfs[names[i]] = merged
 
