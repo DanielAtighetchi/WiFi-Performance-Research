@@ -1,0 +1,26 @@
+=== UDP UNICAST RECEIVER LOG ===
+Streams: 1670091392, Duration: 1670091537 seconds
+Listening on ports 5001-5001
+
+Interval 1 | Stream 0: 487.72 Mbps, 41473 packets, 60965310 bytes [Total: 60965310 bytes]
+Interval 1 | Global Total: 60965310 bytes (60.97 MB)
+Interval 2 | Stream 0: 479.42 Mbps, 40767 packets, 59927490 bytes [Total: 120892800 bytes]
+Interval 2 | Global Total: 120892800 bytes (120.89 MB)
+Interval 3 | Stream 0: 483.12 Mbps, 41082 packets, 60390540 bytes [Total: 181283340 bytes]
+Interval 3 | Global Total: 181283340 bytes (181.28 MB)
+Interval 4 | Stream 0: 483.16 Mbps, 41085 packets, 60394950 bytes [Total: 241678290 bytes]
+Interval 4 | Global Total: 241678290 bytes (241.68 MB)
+Interval 5 | Stream 0: 480.60 Mbps, 40867 packets, 60074490 bytes [Total: 301752780 bytes]
+Interval 5 | Global Total: 301752780 bytes (301.75 MB)
+Interval 6 | Stream 0: 478.31 Mbps, 40673 packets, 59789310 bytes [Total: 361542090 bytes]
+Interval 6 | Global Total: 361542090 bytes (361.54 MB)
+Interval 7 | Stream 0: 482.22 Mbps, 41005 packets, 60277350 bytes [Total: 421819440 bytes]
+Interval 7 | Global Total: 421819440 bytes (421.82 MB)
+Interval 8 | Stream 0: 483.14 Mbps, 41083 packets, 60392010 bytes [Total: 482211450 bytes]
+Interval 8 | Global Total: 482211450 bytes (482.21 MB)
+Interval 9 | Stream 0: 479.43 Mbps, 40768 packets, 59928960 bytes [Total: 542140410 bytes]
+Interval 9 | Global Total: 542140410 bytes (542.14 MB)
+
+=== RECEIVER SUMMARY ===
+Total received: 601768020 bytes (409366 packets) in 10.00 seconds
+Average rate: 481.38 Mbps

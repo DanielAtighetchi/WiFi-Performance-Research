@@ -1,0 +1,18 @@
+=== UDP UNICAST SENDER LOG ===
+Target: 10.0.0.12, Streams: 1, Total Rate: 800 Mbps
+
+Interval 1 | Stream 0: 955.66 Mbps, 81264 packets, 119458080 bytes
+Interval 2 | Stream 0: 957.36 Mbps, 81408 packets, 119669760 bytes
+Interval 3 | Stream 0: 957.50 Mbps, 81420 packets, 119687400 bytes
+Interval 4 | Stream 0: 957.03 Mbps, 81380 packets, 119628600 bytes
+Interval 5 | Stream 0: 955.11 Mbps, 81217 packets, 119388990 bytes
+Interval 6 | Stream 0: 956.96 Mbps, 81374 packets, 119619780 bytes
+Interval 7 | Stream 0: 956.81 Mbps, 81361 packets, 119600670 bytes
+Interval 8 | Stream 0: 957.24 Mbps, 81398 packets, 119655060 bytes
+Interval 9 | Stream 0: 956.71 Mbps, 81353 packets, 119588910 bytes
+Interval 10 | Stream 0: 956.59 Mbps, 81343 packets, 119574210 bytes
+Interval 11 | Stream 0: 957.16 Mbps, 81391 packets, 119644770 bytes
+
+=== SENDER SUMMARY ===
+Total sent: 1434896400 bytes (976120 packets) in 12.00 seconds
+Average rate: 956.51 Mbps
