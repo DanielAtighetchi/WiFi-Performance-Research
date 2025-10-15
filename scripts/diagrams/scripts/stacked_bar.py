@@ -80,14 +80,15 @@ def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, tit
             hatchcolor = change_lightness(hatchcolor, i/(2*len(bars)))
             hatchcolor = 'black'
             if i == 0:
-                plt.bar(x=x, height=bars[i], bottom=min, color=color_lightness)
+                plt.bar(x=x, height=bars[i] - min, bottom=min, color=color_lightness)
                 #plt.bar(x=x, height=bars[i], color='none', hatch='' if frequency == '2.4GHz' else hatch, edgecolor=hatchcolor, linewidth=0, alpha=1)
             else:
-                plt.bar(x=x, height=bars[i] - bars[i - 1], bottom=bars[i - 1] + min, color=color_lightness)
+                plt.bar(x=x, height=bars[i] - bars[i - 1], bottom=bars[i - 1], color=color_lightness)
                 #plt.bar(x=x, height=bars[i] - bars[i - 1], bottom=bars[i - 1], color='none', hatch='' if frequency == '2.4GHz' else hatch, edgecolor=hatchcolor, linewidth=0, alpha=1)
                 
-            previous = 0 if i == 0 else bars[i-1]
-            plt.text(x, (bars[i] - previous) / 2 + previous + min, f'{quantiles[i]*100}%', ha='center', va='center', color='grey' if i < 2 else 'black', size=8)
+            bottom_val = min if i == 0 else bars[i-1]
+            top_val = bars[i]
+            plt.text(x, (bottom_val + top_val) / 2, f'{quantiles[i]*100}%', ha='center', va='center', color='grey' if i < 2 else 'black', size=8)
             #plt.plot(x, mean, marker='o', color='red')
             #plt.plot(x, median, marker='x', color='white')
                 
