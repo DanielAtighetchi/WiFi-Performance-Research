@@ -44,11 +44,11 @@ def calculate_barchart_address(dfs, colors, unit, factor, quantiles, hatch, titl
     #    Patch(facecolor='white', edgecolor='black', hatch='' if frequency == '2.4GHz' else hatch, label=frequency)
     #]
 
-    plt.xlabel(type.capitalize())
-    plt.ylabel(f'Latency in {unit}')
+    plt.xlabel(type.capitalize(), size=14)
+    plt.ylabel(f'Latency in {unit}', size=14)
     plt.ylim(bottom=0)
     #plt.legend(handles=legend_handles, title="Frequency")
-    plt.title(title, size=16)
+    #plt.title(title, size=16)
 
     plt.savefig(f'./plots/{type}/stacked_bar.pdf')
     print(f'Saved ./plots/{type}/stacked_bar.pdf')

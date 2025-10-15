@@ -11,7 +11,7 @@ colors = {
             '1000ms': '#8da0cb'
             #'10m': '#e78ac3'
 }
-quantiles = [0.90, 0.99, 0.999, 0.9999, 1]
+quantiles = [0.90, 0.999, 0.9999, 1]
 hatch = '/'
 type = 'beacon'
 
@@ -35,4 +35,8 @@ for frequency in frequencies:
     unit, factor, max = choose_time_unit_and_max(dfs)
 
     title = f'Effect of {type.capitalize()} on Latency in {frequency} Wi-Fi 6 Networks'
+    if frequency == '2.4GHz':
+        quantiles = [0.90, 0.99, 0.999, 0.9999, 1]
+    else:
+        quantiles = [0.90, 0.999, 0.9999, 1]
     calculate_barchart(frequency=frequency, paths=paths, dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type)

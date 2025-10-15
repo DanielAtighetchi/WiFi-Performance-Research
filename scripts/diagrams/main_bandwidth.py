@@ -11,7 +11,7 @@ colors = {
             '80MHz': '#8da0cb'
             #'10m': '#e78ac3'
 }
-quantiles = [0.90, 0.99, 0.999, 0.9999, 1]
+quantiles = [0.90, 0.999, 0.9999, 1]
 hatch = '/'
 type = 'bandwidth'
 

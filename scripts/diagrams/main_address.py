@@ -11,7 +11,7 @@ colors = {
             'multicast': '#8da0cb',
             'broadcast': '#e78ac3'
 }
-quantiles = [0.90, 0.99, 0.999, 0.9999, 1]
+quantiles = [0.90, 0.999, 0.9999, 1]
 hatch = '/'
 type = 'address'
 

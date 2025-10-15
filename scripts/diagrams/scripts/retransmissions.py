@@ -3,6 +3,19 @@ import numpy as np
 
 from scripts.utils.colors import *
 
+colors = [ 
+    '#66c2a5',
+    '#fc8d62', 
+    '#8da0cb',
+    '#e78ac3',
+    '#a6d854',
+    '#ffd92f',
+    '#e5c494',
+    '#b3b3b3',
+    '#a1d9ff',
+    '#c994c7' 
+]
+
 
 
 def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size):
@@ -38,21 +51,21 @@ def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size)
             if length == 0:
                 break
             if (df[i]['min'] == df[i]['max']):
-                plt.bar(x=i, height=0.01, bottom=df[i]['min'])
+                plt.bar(x=i, height=0.01, bottom=df[i]['min'], color = colors[i])
                 plt.text(x=i, y=(df[i]['min'] + 0.005), s=f"{(df_length[i]/length):.3%}", ha='center', va='center', color='black', size=8)
                 xticks.append(i)
                 xlabels.append(i+1)
             else:
-                plt.bar(x=i, height=df[i]['max'] - df[i]['min'], bottom=df[i]['min'])
+                plt.bar(x=i, height=df[i]['max'] - df[i]['min'], bottom=df[i]['min'], color=colors[i])
                 plt.text(x=i, y=(df[i]['min'] + ((df[i]['max'] - df[i]['min']) / 2)), s=f"{(df_length[i]/length):.3%}", ha='center', va='center', color='black', size=8)
                 xticks.append(i)
                 xlabels.append(i+1)                
 
         plt.ylim(bottom=0)
         plt.xticks(xticks, xlabels)
-        plt.title(f'{title} [Transmission count for {path}]')
-        plt.xlabel('Number of Transmissions')
-        plt.ylabel(f'Delay in {unit}')
+        #plt.title(f'{title} [Transmission count for {path}]')
+        plt.xlabel('Number of Transmissions', size=16)
+        plt.ylabel(f'Latency in {unit}', size=16)
         plt.savefig(f'./plots/{type}/retransmissions_{frequency}_{path}.pdf')
         print(f'Saved ./plots/{type}/retransmissions_{frequency}_{path}.pdf')
 
@@ -88,21 +101,21 @@ def plot_retransmissions_from_dfs(dfs, unit, factor, title, type, size, title_ad
             if length == 0:
                 break
             if (df[i]['min'] == df[i]['max']):
-                plt.bar(x=i, height=0.01, bottom=df[i]['min'])
+                plt.bar(x=i, height=0.01, bottom=df[i]['min'], color=colors[i])
                 plt.text(x=i, y=(df[i]['min'] + 0.005), s=f"{(df_length[i]/length):.3%}", ha='center', va='center', color='black', size=8)
                 xticks.append(i)
                 xlabels.append(i+1)
             else:
-                plt.bar(x=i, height=df[i]['max'] - df[i]['min'], bottom=df[i]['min'])
+                plt.bar(x=i, height=df[i]['max'] - df[i]['min'], bottom=df[i]['min'], color=colors[i])
                 plt.text(x=i, y=(df[i]['min'] + ((df[i]['max'] - df[i]['min']) / 2)), s=f"{(df_length[i]/length):.3%}", ha='center', va='center', color='black', size=8)
                 xticks.append(i)
                 xlabels.append(i+1)                
 
         plt.ylim(bottom=0)
         plt.xticks(xticks, xlabels)
-        plt.title(f'{title} [Transmission count for {list(dfs.keys())[j]}]')
-        plt.xlabel('Number of Transmissions')
-        plt.ylabel(f'Delay in {unit}')
+        #plt.title(f'{title} [Transmission count for {list(dfs.keys())[j]}]')
+        plt.xlabel('Number of Transmissions', size=16)
+        plt.ylabel(f'Latency in {unit}', size=16)
         plt.savefig(f'./plots/{type}/retransmissions_{list(dfs.keys())[j]}_{title_addon}.pdf')
         print(f'Saved ./plots/{type}/retransmissions_{list(dfs.keys())[j]}_{title_addon}.pdf')
 

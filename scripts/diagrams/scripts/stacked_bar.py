@@ -4,7 +4,7 @@ import numpy as np
 from scripts.utils.colors import *
 
 
-def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, hatch, title, type):
+def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, hatch, title, type, ylim_top = None):
     plt.figure(figsize=(15, 9))
     plt.rcParams['hatch.linewidth'] = .5
     
@@ -43,20 +43,22 @@ def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, h
     #legend_handles = [
     #    Patch(facecolor='white', edgecolor='black', hatch='' if frequency == '2.4GHz' else hatch, label=frequency)
     #]
-
-    plt.ylim(bottom=0)
-    plt.xlabel(type.capitalize())
-    plt.ylabel(f'Latency in {unit}')
+    if ylim_top != None:
+        plt.ylim(bottom=0, top = ylim_top)
+    else:
+        plt.ylim(bottom=0)
+    plt.xlabel(type.capitalize(), size=16)
+    plt.ylabel(f'Latency in {unit}', size=16)
 
     #plt.legend(handles=legend_handles, title="Frequency")
-    plt.title(title, size=16)
+    #plt.title(title, size=16)
 
     plt.savefig(f'./plots/{type}/stacked_bar_{frequency}.pdf')
     print(f'Saved ./plots/{type}/stacked_bar_{frequency}.pdf')
 
 
 
-def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, save_title_addon):
+def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, save_title_addon, ylim_top = None):
     plt.figure(figsize=(15, 9))
     plt.rcParams['hatch.linewidth'] = .5
     
@@ -98,12 +100,15 @@ def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, tit
     #    Patch(facecolor='white', edgecolor='black', hatch='' if frequency == '2.4GHz' else hatch, label=frequency)
     #]
 
-    plt.ylim(bottom=0)
-    plt.xlabel(type.capitalize())
-    plt.ylabel(f'Latency in {unit}')
+    if ylim_top != None:
+        plt.ylim(bottom=0, top = ylim_top)
+    else:
+        plt.ylim(bottom=0)
+    plt.xlabel(type.capitalize(), size=16)
+    plt.ylabel(f'Latency in {unit}', size=16)
 
     #plt.legend(handles=legend_handles, title="Frequency")
-    plt.title(title, size=16)
+    #plt.title(title, size=16)
 
     plt.savefig(f'./plots/{type}/stacked_bar_{save_title_addon}.pdf')
     print(f'Saved ./plots/{type}/stacked_bar_{save_title_addon}.pdf')
