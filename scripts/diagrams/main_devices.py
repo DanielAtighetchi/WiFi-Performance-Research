@@ -14,7 +14,7 @@ colors = [
             '#a6d854',
             '#ffd92f'
 ]
-quantiles = [0.90, 0.999, 0.9999, 1]
+quantiles = [0.99, 0.999, 0.9999, 1]
 hatch = '/'
 type = 'devices'
 
@@ -55,24 +55,24 @@ for i in range(len(paths)):
 
     merged = create_df_from_path_string(path=f"{path_prefix}{paths[i]}")
 
-    df_filtered = merged[merged["ID"].isin(packet_counts.keys())].copy()
+    #df_filtered = merged[merged["ID"].isin(packet_counts.keys())].copy()
 
-    print(len(df_filtered))
-    df_filtered["packet_count"] = df_filtered["ID"].map(packet_counts)
+    #print(len(df_filtered))
+    #df_filtered["packet_count"] = df_filtered["ID"].map(packet_counts)
 
-    print(df_filtered["packet_count"].value_counts())
+    #print(df_filtered["packet_count"].value_counts())
 
-    dfs[ids[i]] = df_filtered
+    dfs[ids[i]] = merged
 
         
     
 unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Latency of {type} Network for different passive devices'
-calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_5")
+calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_5", xlabel='Number of Devices (passive)')
 
-title =f'Retransmissions of WiFi 5 Network for different passive devices'
-plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_5")
+#title =f'Retransmissions of WiFi 5 Network for different passive devices'
+#plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_5")
 
 paths = [
     #f"/package/WiFi6/100B",
@@ -110,28 +110,28 @@ for i in range(len(paths)):
 
     merged = create_df_from_path_string(path=f"{path_prefix}{paths[i]}")
 
-    df_filtered = merged[merged["ID"].isin(packet_counts.keys())].copy()
+    #df_filtered = merged[merged["ID"].isin(packet_counts.keys())].copy()
 
-    print(len(df_filtered))
-    df_filtered["packet_count"] = df_filtered["ID"].map(packet_counts)
+    #print(len(df_filtered))
+    #df_filtered["packet_count"] = df_filtered["ID"].map(packet_counts)
 
-    print(df_filtered["packet_count"].value_counts())
+    #print(df_filtered["packet_count"].value_counts())
 
-    dfs[ids[i]] = df_filtered
+    dfs[ids[i]] = merged
 
         
     
 unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Latency of 5GHz WiFi 6 Network for different passive devices'
-calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_6")
+calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_6", xlabel='Number of Devices (passive)')
 
-title =f'Retransmissions of 5GHz WiFi 6 Network for different passive devices'
-plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_6")
+#title =f'Retransmissions of 5GHz WiFi 6 Network for different passive devices'
+#plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_6")
 
 
 # active devices
-quantiles = [0.90, 0.99, 0.999, 0.9999, 1]
+quantiles = [0.99, 0.999, 0.9999, 1]
 
 paths = [
     #f"/package/WiFi5/100B",
@@ -183,7 +183,7 @@ for i in range(len(paths)):
 unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Latency of 5GHz WiFi 5 Network for different active devices'
-calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_5_active", ylim_top=44)
+calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_5_active", ylim_top=44, xlabel='Number of Devices (active)')
 
 #title =f'Retransmissions of WiFi 5 Network for different passive devices'
 #plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_5")
@@ -238,7 +238,7 @@ for i in range(len(paths)):
 unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Latency of 5GHz WiFi 6 Network for different active devices'
-calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_6_active", ylim_top=44)
+calculate_barchart_from_dfs(dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type, save_title_addon="WiFi_6_active", ylim_top=44, xlabel='Number of Devices (active)')
 
 #title =f'Retransmissions of 5GHz WiFi 6 Network for different passive devices'
 #plot_retransmissions_from_dfs(dfs=dfs, unit=unit, factor=factor, title=title, type=type, size=7, title_addon="WiFi_6")

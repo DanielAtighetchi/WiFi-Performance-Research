@@ -13,7 +13,7 @@ colors = [
 
 
 ]
-quantiles = [0.90, 0.99, 0.999, 0.9999, 1]
+quantiles = [0.99, 0.999, 0.9999, 1]
 hatch = '/'
 type = 'security'
 
@@ -44,7 +44,7 @@ unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Effect of Encryption on Latency in WiFi 5 5GHz Networks'
 #calculate_barchart_from_dfs(paths=paths, dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type)
-calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, "WiFi_5_5GHz")
+calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, "WiFi_5_5GHz", xlabel='Security Mode')
 
 # Boxplot
 plt.figure(figsize=(15, 9))
@@ -84,7 +84,7 @@ unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Effect of Encryption on Latency in WiFi 6 2.4GHz Networks'
 #calculate_barchart_from_dfs(paths=paths, dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type)
-calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, "WiFi_6_2.4GHz")
+calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, "WiFi_6_2.4GHz", xlabel='Security Mode')
 
 # Boxplot
 plt.figure(figsize=(15, 9))
@@ -124,10 +124,10 @@ unit, factor, max = choose_time_unit_and_max(dfs)
 
 title = f'Effect of Encryption on Latency in WiFi 6 5GHz Networks'
 #calculate_barchart_from_dfs(paths=paths, dfs=dfs, colors=colors, unit=unit, factor=factor, quantiles=quantiles, hatch=hatch, title=title, type=type)
-calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, "WiFi_6_5GHz")
+calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, "WiFi_6_5GHz", xlabel='Security Mode')
 
 # Boxplot
-plt.figure(figsize=(15, 9))
+plt.figure(figsize=(12, 8))
 for i, path in enumerate(names, 1):
     plt.boxplot(dfs[path]['delay'] * factor, showcaps=True, showfliers=False, positions=[i])
     

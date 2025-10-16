@@ -21,7 +21,7 @@ colors = [
 def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size):
 
     for path in paths:
-        plt.figure(figsize=(15, 9))
+        plt.figure(figsize=(12, 8))
         df_path = dfs[path]
 
         df = [0] * size
@@ -64,14 +64,18 @@ def plot_retransmissions(frequency, paths, dfs, unit, factor, title, type, size)
         plt.ylim(bottom=0)
         plt.xticks(xticks, xlabels)
         #plt.title(f'{title} [Transmission count for {path}]')
-        plt.xlabel('Number of Transmissions', size=16)
-        plt.ylabel(f'Latency in {unit}', size=16)
+        plt.xlabel('Number of Transmissions', fontsize=12, fontweight='bold')
+        plt.ylabel(f'Latency ({unit})', fontsize=12, fontweight='bold')
+
+        plt.grid(axis='y', alpha=0.6, linestyle='--')
+        plt.gca().set_axisbelow(True)
+        
         plt.savefig(f'./plots/{type}/retransmissions_{frequency}_{path}.pdf')
         print(f'Saved ./plots/{type}/retransmissions_{frequency}_{path}.pdf')
 
 def plot_retransmissions_from_dfs(dfs, unit, factor, title, type, size, title_addon):
     for j in range(len(dfs.values())):
-        plt.figure(figsize=(15, 9))
+        plt.figure(figsize=(12, 8))
         df_path = list(dfs.values())[j]
 
         df = [0] * size
@@ -114,8 +118,12 @@ def plot_retransmissions_from_dfs(dfs, unit, factor, title, type, size, title_ad
         plt.ylim(bottom=0)
         plt.xticks(xticks, xlabels)
         #plt.title(f'{title} [Transmission count for {list(dfs.keys())[j]}]')
-        plt.xlabel('Number of Transmissions', size=16)
-        plt.ylabel(f'Latency in {unit}', size=16)
+        plt.xlabel('Number of Transmissions', fontsize=12, fontweight='bold')
+        plt.ylabel(f'Latency ({unit})', fontsize=12, fontweight='bold')
+
+        plt.grid(axis='y', alpha=0.6, linestyle='--')
+        plt.gca().set_axisbelow(True)
+
         plt.savefig(f'./plots/{type}/retransmissions_{list(dfs.keys())[j]}_{title_addon}.pdf')
         print(f'Saved ./plots/{type}/retransmissions_{list(dfs.keys())[j]}_{title_addon}.pdf')
 

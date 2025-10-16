@@ -4,8 +4,8 @@ import numpy as np
 from scripts.utils.colors import *
 
 
-def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, hatch, title, type, ylim_top = None):
-    plt.figure(figsize=(15, 9))
+def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, hatch, title, type, ylim_top = None, xlabel=None):
+    plt.figure(figsize=(12, 8))
     plt.rcParams['hatch.linewidth'] = .5
     
     x = 0
@@ -48,8 +48,10 @@ def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, h
         plt.ylim(bottom=0, top = ylim_top)
     else:
         plt.ylim(bottom=0)
-    plt.xlabel(type.capitalize(), size=16)
-    plt.ylabel(f'Latency in {unit}', size=16)
+    plt.xlabel(type.capitalize() if xlabel == None else xlabel, fontsize=12, fontweight='bold')
+    plt.ylabel(f'Latency ({unit})', fontsize=12, fontweight='bold')
+    plt.grid(axis='y', alpha=0.6, linestyle='--')
+    plt.gca().set_axisbelow(True)
 
     #plt.legend(handles=legend_handles, title="Frequency")
     #plt.title(title, size=16)
@@ -59,8 +61,8 @@ def calculate_barchart(frequency, paths, dfs, colors, unit, factor, quantiles, h
 
 
 
-def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, save_title_addon, ylim_top = None):
-    plt.figure(figsize=(15, 9))
+def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, title, type, save_title_addon, ylim_top = None, xlabel=None):
+    plt.figure(figsize=(12, 8))
     plt.rcParams['hatch.linewidth'] = .5
     
     x = 0
@@ -106,8 +108,10 @@ def calculate_barchart_from_dfs(dfs, colors, unit, factor, quantiles, hatch, tit
         plt.ylim(bottom=0, top = ylim_top)
     else:
         plt.ylim(bottom=0)
-    plt.xlabel(type.capitalize(), size=16)
-    plt.ylabel(f'Latency in {unit}', size=16)
+    plt.xlabel(type.capitalize() if xlabel == None else xlabel, fontsize=12, fontweight='bold')
+    plt.ylabel(f'Latency ({unit})', fontsize=12, fontweight='bold')
+    plt.grid(axis='y', alpha=0.6, linestyle='--')
+    plt.gca().set_axisbelow(True)
 
     #plt.legend(handles=legend_handles, title="Frequency")
     #plt.title(title, size=16)
