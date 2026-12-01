@@ -1,1 +1,12 @@
 venv
+
+# Packet captures — do not commit raw network traffic
+*.[pP][cC][aA][pP]
+*.[pP][cC][aA][pP][nN][gG]
+*.[cC][aA][pP]
+
+# Local artifacts
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

@@ -6,7 +6,7 @@ April–October 2025 | Computer networking · Linux systems programming · Exper
 
 A collaborative research project investigating how wireless network configurations affect latency and throughput in IEEE 802.11 networks, with a wired Ethernet baseline. The work combines hardware-timestamped UDP measurements, packet-level analysis and controlled experiments to characterize performance for latency-sensitive applications.
 
-> **Repository size and data notice:** This is the original group research archive, including raw measurements and packet captures. To review the project, start with the paper, presentation and selected source files below; a full clone is not necessary. Publication permissions and capture privacy have not been independently established.
+> **Research data notice:** Raw packet captures are intentionally excluded for privacy. This repository retains the research code, measurement logs, derived results, paper and presentation. Start with the documents and selected source files below; a full clone is not necessary.
 
 ## Research documents
 
@@ -103,7 +103,7 @@ For a quick code review, start with [the UDP sender](scripts/unicast/sender.c), 
 | [scripts/diagrams/plots/](scripts/diagrams/plots/) | Saved statistical and throughput plots |
 | [scripts/iperf_commands.txt](scripts/iperf_commands.txt) | iPerf3 measurement commands |
 | [Diagrams/](Diagrams/) | Testbed topology diagrams |
-| `data/`, `data_mesh/`, `data_wireshark/`, `tmp_data/` | Original measurement data, captures and intermediate research artifacts |
+| `data/`, `data_mesh/`, `tmp_data/` | Retained measurement logs and intermediate research artifacts; raw packet captures excluded |
 
 ### Selected saved figures
 
@@ -116,7 +116,7 @@ For a quick code review, start with [the UDP sender](scripts/unicast/sender.c), 
 
 **C · Python · Bash · Linux network namespaces · UDP sockets · IEEE 802.11 · IEEE 1588 PTP · iPerf3 · Wireshark · Scapy · pandas · NumPy · Matplotlib**
 
-The source and original research artifacts are retained for inspection. Reproducing physical measurements requires compatible NICs with hardware timestamp support, synchronized PTP clocks, appropriate router hardware, a Linux environment and authorized access to an isolated test network. The setup scripts contain testbed-specific interface names and privileged network configuration commands; review and adapt them before use. They should not be run blindly on a production network.
+The source and retained research artifacts are available for inspection. Capture-dependent analysis scripts require separately obtained, authorized packet captures; those captures are not distributed with this repository. Reproducing physical measurements requires compatible NICs with hardware timestamp support, synchronized PTP clocks, appropriate router hardware, a Linux environment and authorized access to an isolated test network. The setup scripts contain testbed-specific interface names and privileged network configuration commands; review and adapt them before use. They should not be run blindly on a production network.
 
 The paper discusses hardware and space constraints (including a 10 m maximum separation and 80 MHz maximum tested channel width). Its findings are specific to the tested environment. Future work includes broader hardware coverage, Wi-Fi 7, mobility, interference and further latency/throughput bottleneck analysis. The hardware experiments have not been independently rerun during this repository documentation update.
 
@@ -131,4 +131,4 @@ Collaborative bachelor research project by Adrian Sobusiak, **Daniel Atighetchi*
 
 ## Data and publication notice
 
-This is a personal copy of the university group research repository, retaining the original commit history and measurement artifacts. The full archive is not intended as a privacy-reviewed public distribution package; private storage is recommended until the necessary permissions and privacy review are complete. Raw wireless captures can contain device identifiers, network metadata and traffic from other devices. No project-wide license was found in the imported repository. Public redistribution of the code, captures, figures and coauthored documents requires appropriate permissions and a privacy review. This copy does not grant a new license or imply that individual group contributions were solely authored by the account owner.
+This is a personal copy of the university group research project. Raw `.pcap`, `.pcapng` and `.cap` files have been excluded from the current tree and rewritten main-branch history because wireless captures may include device identifiers and traffic from other devices. The original university repository is unchanged. Measurement logs, derived figures and the research documents are retained; their publication permissions and privacy have not been comprehensively verified. No project-wide license was found in the imported repository. This copy does not grant a new license or imply that individual group contributions were solely authored by the account owner.
