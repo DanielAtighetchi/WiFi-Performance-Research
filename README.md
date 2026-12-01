@@ -6,6 +6,8 @@ April–October 2025 | Computer networking · Linux systems programming · Exper
 
 A collaborative research project investigating how wireless network configurations affect latency and throughput in IEEE 802.11 networks, with a wired Ethernet baseline. The work combines hardware-timestamped UDP measurements, packet-level analysis and controlled experiments to characterize performance for latency-sensitive applications.
 
+> **Repository size and data notice:** This is the original group research archive, including raw measurements and packet captures. To review the project, start with the paper, presentation and selected source files below; a full clone is not necessary. Publication permissions and capture privacy have not been independently established.
+
 ## Research documents
 
 | Document | Description |
@@ -88,6 +90,8 @@ See the [paper](WiFi_Research_Project.pdf), sections 5.1 and 5.2 (especially fig
 
 ## Repository structure
 
+For a quick code review, start with [the UDP sender](scripts/unicast/sender.c), [the UDP receiver](scripts/unicast/receiver.c), [timestamp and capture analysis utilities](scripts/diagrams/scripts/utils/data.py), and [channel-width plotting](scripts/diagrams/throughput_bandwidth.py). These illustrate the measurement-to-analysis workflow.
+
 | Path | Purpose |
 | --- | --- |
 | [setup/](setup/) | Linux network namespaces, NIC setup and PTP clock synchronization |
@@ -127,4 +131,4 @@ Collaborative bachelor research project by Adrian Sobusiak, **Daniel Atighetchi*
 
 ## Data and publication notice
 
-This is a private personal copy of the university group research repository, retaining the original commit history and measurement artifacts. Raw wireless captures can contain device identifiers, network metadata and traffic from other devices. No project-wide license was found in the imported repository. Public redistribution of the code, captures, figures and coauthored documents requires appropriate permissions and a privacy review. This copy does not grant a new license or imply that individual group contributions were solely authored by the account owner.
+This is a personal copy of the university group research repository, retaining the original commit history and measurement artifacts. The full archive is not intended as a privacy-reviewed public distribution package; private storage is recommended until the necessary permissions and privacy review are complete. Raw wireless captures can contain device identifiers, network metadata and traffic from other devices. No project-wide license was found in the imported repository. Public redistribution of the code, captures, figures and coauthored documents requires appropriate permissions and a privacy review. This copy does not grant a new license or imply that individual group contributions were solely authored by the account owner.
