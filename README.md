@@ -1,93 +1,130 @@
-# wifi_performanz
+# Experimental Performance Analysis of Wi-Fi Connections
 
+**Bachelor Research Project · University of Stuttgart · Institute of Parallel and Distributed Systems (IPVS)**
 
+April–October 2025 | Computer networking · Linux systems programming · Experimental performance evaluation
 
-## Getting started
+A collaborative research project investigating how wireless network configurations affect latency and throughput in IEEE 802.11 networks, with a wired Ethernet baseline. The work combines hardware-timestamped UDP measurements, packet-level analysis and controlled experiments to characterize performance for latency-sensitive applications.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Research documents
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| Document | Description |
+| --- | --- |
+| [Research paper (PDF)](WiFi_Research_Project.pdf) | Complete 56-page report: experimental design, evaluation and conclusions |
+| [Final presentation (PDF)](WiFi_Research_Presentation.pdf) | 31-slide presentation of the methodology and findings (German) |
 
-## Add your files
+## Experimental setup
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+The testbed used a Linux host with two Intel I210 Gigabit Ethernet NICs, two ASUS RT-AX53U dual-band routers and a ThinkPad in wireless monitor mode. One router operated in wireless router mode and the other as a media bridge. The Ethernet connection served as a wired reference.
 
-```
-cd existing_repo
-git remote add origin https://gitlab-vs.informatik.uni-stuttgart.de/herrmaja/wifi_performanz.git
-git branch -M main
-git push -uf origin main
-```
+| Wireless testbed | Ethernet reference |
+| --- | --- |
+| ![Wireless experimental setup](Diagrams/Aufbau_Wifi.png) | ![Wired experimental setup](Diagrams/Aufbau_Cable.png) |
 
-## Integrate with your tools
+### Measurement methodology
 
-- [ ] [Set up project integrations](https://gitlab-vs.informatik.uni-stuttgart.de/herrmaja/wifi_performanz/-/settings/integrations)
+- **One-way latency:** custom C UDP sender and receiver programs use Linux socket hardware timestamping (`SO_TIMESTAMPING`). Separate network namespaces isolate the sending and receiving NICs; IEEE 1588 Precision Time Protocol (PTP) and `phc2sys` synchronize their hardware clocks.
+- **Packet correlation:** packet IDs connect transmit and receive timestamps in CSV logs. One-way latency is the receive timestamp minus the transmit timestamp. The default transmission interval is 1 ms.
+- **Throughput:** iPerf3 measures UDP receiver bitrate over 60-second runs, sampled in one-second intervals. Custom C throughput programs support multicast and broadcast tests.
+- **Wireless analysis:** Wireshark monitor-mode captures and Python/Scapy analysis examine 802.11 frames and retransmissions; pandas, NumPy and Matplotlib support data processing and visualization.
 
-## Collaborate with your team
+## Experimental parameters
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Each parameter was varied independently against a default configuration to isolate its influence.
 
-## Test and Deploy
+| Parameter | Evaluated configurations |
+| --- | --- |
+| Network standards | Wi-Fi 4 (802.11n), Wi-Fi 5 (802.11ac), Wi-Fi 6 (802.11ax), wired Gigabit Ethernet |
+| Frequency bands | 2.4 GHz and 5 GHz |
+| Channel width | 20, 40 and 80 MHz, where supported |
+| Router separation | 0, 2, 5 and 10 m |
+| Beacon interval | 20, 100 and 1,000 ms |
+| Packet payload | Multiple sizes; 100 bytes by default |
+| Addressing | Unicast, multicast, broadcast |
+| Security | Open, WPA2, WPA3, where supported |
+| Additional devices | 0–4 passive devices; 0, 2 or 4 active devices generating HTTP traffic |
 
-Use the built-in continuous integration in GitLab.
+Baseline settings were 100-byte payloads, a 100 ms beacon interval, 2 m separation, unicast, no encryption and no additional devices. Default channel widths were 40 MHz for 2.4 GHz and 80 MHz for 5 GHz.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Selected results
 
-***
+### Wired versus wireless baseline
 
-# Editing this README
+| Measurement | 1 Gbit/s Ethernet | Wi-Fi 6 (5 GHz) |
+| --- | ---: | ---: |
+| Median one-way latency | 4.06 µs | 0.56 ms |
+| Average UDP receiver throughput | 953 Mbit/s | 547 Mbit/s |
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+The wireless median was approximately 138 times the wired median in the measured baseline. Both connections delivered relatively stable throughput over the 60-second runs. These are measurements of the specific testbed, not universal limits of either standard.
 
-## Suggestions for a good README
+### Impact of channel width
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+| Channel width | Wi-Fi 5 (5 GHz) | Wi-Fi 6 (5 GHz) |
+| --- | ---: | ---: |
+| 20 MHz | 173 Mbit/s | 257 Mbit/s |
+| 40 MHz | 346 Mbit/s | 488 Mbit/s |
+| 80 MHz | 543 Mbit/s | 544 Mbit/s |
 
-## Name
-Choose a self-explaining name for your project.
+Throughput increased with channel width, but the gains diminished at 80 MHz in the tested configuration.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Impact of additional active devices
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+| Active devices | Wi-Fi 5 median latency (5 GHz) | Wi-Fi 6 median latency (5 GHz) |
+| --- | ---: | ---: |
+| 0 | 0.53 ms | 0.56 ms |
+| 2 | 5.14 ms | 1.48 ms |
+| 4 | 5.27 ms | 3.74 ms |
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Active devices substantially increased latency and reduced throughput. Wi-Fi 6 exhibited lower median latency than Wi-Fi 5 under the tested active-device loads.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Other findings
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+- In the tested Wi-Fi 6 5 GHz configuration, unicast achieved 547 Mbit/s, whereas multicast and broadcast achieved approximately 5 Mbit/s each. Packet captures showed that the routers used fixed basic rates for multicast and broadcast.
+- Throughput declined with increased router separation; shorter beacon intervals also reduced throughput, particularly on 2.4 GHz.
+- Encryption had a comparatively small effect on throughput in most tested configurations, although latency varied with security settings.
+- Retransmissions did not consistently explain the largest latency observations in this testbed.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+See the [paper](WiFi_Research_Project.pdf), sections 5.1 and 5.2 (especially figures 5.1–5.2, 5.22–5.24, 5.26 and 5.28), for the full results and analysis.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Repository structure
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+| Path | Purpose |
+| --- | --- |
+| [setup/](setup/) | Linux network namespaces, NIC setup and PTP clock synchronization |
+| [scripts/unicast/](scripts/unicast/) | Hardware-timestamped UDP sender/receiver |
+| [scripts/custom_unicast/](scripts/custom_unicast/) | Additional unicast implementation |
+| [scripts/multicast/](scripts/multicast/) | Multicast measurement and throughput programs |
+| [scripts/broadcast/](scripts/broadcast/) | Broadcast measurement and throughput programs |
+| [scripts/diagrams/](scripts/diagrams/) | Python analysis and figure generation |
+| [scripts/diagrams/plots/](scripts/diagrams/plots/) | Saved statistical and throughput plots |
+| [scripts/iperf_commands.txt](scripts/iperf_commands.txt) | iPerf3 measurement commands |
+| [Diagrams/](Diagrams/) | Testbed topology diagrams |
+| `data/`, `data_mesh/`, `data_wireshark/`, `tmp_data/` | Original measurement data, captures and intermediate research artifacts |
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Selected saved figures
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- [Channel width versus throughput](scripts/diagrams/plots/throughput/throughput_vs_channel_width.pdf)
+- [Throughput versus distance](scripts/diagrams/plots/throughput/throughput_vs_distance.pdf)
+- [Addressing mode versus throughput](scripts/diagrams/plots/throughput/throughput_wifi_address.pdf)
+- [Active devices versus throughput](scripts/diagrams/plots/throughput/throughput_vs_devices_active.pdf)
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Technologies and reproduction notes
 
-## License
-For open source projects, say how it is licensed.
+**C · Python · Bash · Linux network namespaces · UDP sockets · IEEE 802.11 · IEEE 1588 PTP · iPerf3 · Wireshark · Scapy · pandas · NumPy · Matplotlib**
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+The source and original research artifacts are retained for inspection. Reproducing physical measurements requires compatible NICs with hardware timestamp support, synchronized PTP clocks, appropriate router hardware, a Linux environment and authorized access to an isolated test network. The setup scripts contain testbed-specific interface names and privileged network configuration commands; review and adapt them before use. They should not be run blindly on a production network.
+
+The paper discusses hardware and space constraints (including a 10 m maximum separation and 80 MHz maximum tested channel width). Its findings are specific to the tested environment. Future work includes broader hardware coverage, Wi-Fi 7, mobility, interference and further latency/throughput bottleneck analysis. The hardware experiments have not been independently rerun during this repository documentation update.
+
+## Authors and academic supervision
+
+Collaborative bachelor research project by Adrian Sobusiak, **Daniel Atighetchi**, Frederik Kohnle, Maximilian Nezic and Thi Trang Anh Vu.
+
+- **Institute:** Institute of Parallel and Distributed Systems (IPVS), University of Stuttgart
+- **Examiner:** Prof. Dr. Christian Becker
+- **Supervisor:** Jona Herrmann
+- **Project period:** April 16 – October 16, 2025
+
+## Data and publication notice
+
+This is a private personal copy of the university group research repository, retaining the original commit history and measurement artifacts. Raw wireless captures can contain device identifiers, network metadata and traffic from other devices. No project-wide license was found in the imported repository. Public redistribution of the code, captures, figures and coauthored documents requires appropriate permissions and a privacy review. This copy does not grant a new license or imply that individual group contributions were solely authored by the account owner.
